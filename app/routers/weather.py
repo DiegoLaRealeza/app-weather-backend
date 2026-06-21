@@ -22,10 +22,16 @@ async def get_current_weather(
     except httpx.HTTPStatusError as exc:
         raise HTTPException(
             status_code=502,
-            detail="El proveedor del clima devolvio un error.",
+            detail={
+                "code": "UPSTREAM_ERROR",
+                "message": "El proveedor del clima devolvio un error.",
+            },
         ) from exc
     except httpx.RequestError as exc:
         raise HTTPException(
             status_code=502,
-            detail="No fue posible conectar con el proveedor del clima.",
+            detail={
+                "code": "UPSTREAM_UNAVAILABLE",
+                "message": "No fue posible conectar con el proveedor del clima.",
+            },
         ) from exc

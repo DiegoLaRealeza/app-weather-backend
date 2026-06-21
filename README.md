@@ -5,9 +5,9 @@ Base minima para arrancar una API con FastAPI.
 ## Estado actual
 
 - Proyecto inicial creado
-- Endpoint `GET /` disponible
+- Endpoint `GET /` disponible con metadata de la API
 - Endpoint `GET /health` disponible
-- Endpoint `GET /weather/current` disponible
+- Endpoint `GET /api/v1/weather/current` disponible
 - Swagger y ReDoc quedaran habilitados automaticamente por FastAPI
 
 ## Requisitos en tu maquina
@@ -58,10 +58,10 @@ Luego abre:
 ## Ejemplo de consumo
 
 ```powershell
-http://localhost:8000/weather/current
-http://localhost:8000/weather/current?latitude=-12.0464&longitude=-77.0428
+http://localhost:8000/api/v1/weather/current
+http://localhost:8000/api/v1/weather/current?latitude=-12.0464&longitude=-77.0428
 ```
 
 ## Siguiente paso recomendado
 
-Despues de validar el `Hello World`, ya podemos ampliar el endpoint con mas datos o agregar tests.
+Despues de validar la version inicial de la API, ya podemos ampliar el endpoint con mas datos o agregar tests.

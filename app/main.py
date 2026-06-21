@@ -1,24 +1,40 @@
 from fastapi import FastAPI
 
+from app.core.errors import register_error_handlers
+from app.schemas.meta import ApiInfoResponse, HealthResponse
 from app.routers.weather import router as weather_router
+
+API_PREFIX = "/api/v1"
+API_VERSION = "0.2.0"
 
 
 def create_app() -> FastAPI:
     app = FastAPI(
         title="Weather API",
         description="API base para consultar informacion del clima.",
-        version="0.2.0",
+        version=API_VERSION,
     )
 
-    app.include_router(weather_router)
+    register_error_handlers(app)
 
-    @app.get("/")
+    app.include_router(weather_router, prefix=API_PREFIX)
+
+    @app.get("/", response_model=ApiInfoResponse, tags=["Meta"])
     async def read_root():
-        return {"message": "Hello World"}
+        return ApiInfoResponse(
+            name="Weather API",
+            version=API_VERSION,
+            docs_url="/docs",
+            api_prefix=API_PREFIX,
+        )
 
-    @app.get("/health")
+    @app.get("/health", response_model=HealthResponse, tags=["Meta"])
     async def health_check():
-        return {"status": "ok"}
+        return HealthResponse(
+            status="ok",
+            version=API_VERSION,
+            service="weather-api",
+        )
 
     return app
 
